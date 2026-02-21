@@ -15,12 +15,20 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, re_path
+from django.urls import path
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 
-from server.views import register, login, profile
+from server.views import profile_v2, register, login, profile
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    re_path('login', login),
-    re_path('register', register),
-    re_path('profile', profile),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('login', login),
+    path('register', register),
+    path('profile', profile),
+    path('v2/profile', profile_v2),
 ]
